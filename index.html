@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>JKT48 Information by Rendyy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  background:linear-gradient(135deg,#050505,#141414);
+  font-family:Arial,Helvetica,sans-serif;color:#fff;
+  display:flex;justify-content:center;align-items:center
+}
+.card{
+  width:100%;max-width:430px;background:#0e0e0e;
+  border-radius:14px;padding:22px;border:1px solid #1f1f1f;
+  box-shadow:0 0 30px rgba(230,0,45,.3)
+}
+h1{margin:0;text-align:center;color:#e6002d;font-size:26px}
+.by{text-align:center;font-size:13px;color:#aaa;margin-bottom:18px}
+.badge{
+  display:inline-block;margin:8px auto 14px;padding:6px 10px;
+  background:#1a0b0f;border:1px solid #e6002d;color:#ffb3c1;
+  border-radius:999px;font-size:11px;text-align:center
+}
+label{font-size:13px;color:#ccc}
+input{
+  width:100%;padding:12px;margin-top:6px;margin-bottom:14px;
+  border-radius:8px;border:none;outline:none;background:#1b1b1b;
+  color:#fff;font-size:15px
+}
+input::placeholder{color:#666}
+.rules{
+  background:#141414;border:1px solid #2a2a2a;border-radius:10px;
+  padding:14px;margin-bottom:14px
+}
+.rules h3{margin:0 0 8px;color:#ff3b5c;font-size:15px}
+.rules ul{padding-left:18px;margin:0;font-size:13px;color:#ddd}
+.rules li{margin-bottom:6px}
+.danger{
+  background:#1a0b0f;border:1px solid #e6002d;color:#ffb3c1;
+  padding:12px;border-radius:8px;font-size:12px;margin-bottom:14px
+}
+.check{display:flex;gap:8px;font-size:13px;margin-bottom:14px}
+button{
+  width:100%;padding:14px;border:none;border-radius:10px;
+  background:#e6002d;color:#fff;font-size:15px;font-weight:bold;cursor:pointer
+}
+button:disabled{background:#5c1a26;cursor:not-allowed}
+.status{margin-top:12px;font-size:13px;text-align:center;color:#ffb3c1}
+.footer{text-align:center;font-size:11px;color:#777;margin-top:14px}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<h1>JKT48 Information</h1>
+<div class="by">By: Rendyy</div>
+<div class="badge">CODE PAIRING: JKT48NEW</div>
+
+<label>Nomor WhatsApp BOT</label>
+<input id="number" type="text" placeholder="628xxxxxxxxxx (WA BOT)" />
+
+<div class="rules">
+<h3>⚠️ RULES WAJIB</h3>
+<ul>
+<li>DILARANG menggunakan nomor WhatsApp utama</li>
+<li>Gunakan nomor khusus BOT / cadangan</li>
+<li>Bot hanya untuk informasi JKT48</li>
+<li>Dilarang spam / blast pribadi</li>
+<li>Segala risiko ditanggung pengguna</li>
+</ul>
+</div>
+
+<div class="danger">
+<b>DISCLAIMER</b><br>
+Owner tidak bertanggung jawab atas banned, logout,
+atau kerugian apa pun yang ditimbulkan.<br>
+Gunakan dengan bijak.
+</div>
+
+<div class="check">
+<input type="checkbox" id="agree">
+<label for="agree">
+Saya setuju dengan rules & disclaimer JKT48 Information
+</label>
+</div>
+
+<button id="pairBtn" disabled>REQUEST PAIRING JKT48NEW</button>
+
+<div class="status" id="status"></div>
+
+<div class="footer">
+WhatsApp → Perangkat Tertaut → Masukkan Code Pairing <b>JKT48NEW</b>
+</div>
+
+</div>
+
+<script>
+const agree=document.getElementById('agree');
+const btn=document.getElementById('pairBtn');
+const status=document.getElementById('status');
+
+agree.addEventListener('change',()=>btn.disabled=!agree.checked);
+
+btn.addEventListener('click',()=>{
+  const number=document.getElementById('number').value.trim();
+  if(!number.startsWith('62')){
+    alert('Gunakan format nomor Indonesia: 62xxxx');
+    return;
+  }
+  status.innerText=
+    '⏳ Request pairing JKT48NEW dikirim...\n' +
+    'Pastikan nomor ini BUKAN nomor utama.';
+});
+</script>
+
+</body>
+</html>
